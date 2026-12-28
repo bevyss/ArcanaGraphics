@@ -1,0 +1,39 @@
+<!doctype html><html lang="tr"><meta charset="UTF-8">
+<title>ARCANA • Graphics Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#e6e4df;font:14px 'Segoe UI',sans-serif;--gold:#ecc281}
+header,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 3%;border-bottom:1px solid #393937;background:#181a1d}
+strong{font:24px Georgia;letter-spacing:5px;color:var(--gold)}small,footer{color:#a4aaaf}
+button,.button,select{font:inherit;padding:9px 13px;color:inherit;background:#24282b;border:1px solid #414344;border-radius:5px;cursor:pointer}
+button:hover,.button:hover,select:hover{border-color:var(--gold)}.primary{background:var(--gold);color:#1a1812;font-weight:600}input[type=file]{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:26px;padding:24px 3%}
+aside,article{background:#191c1f;border:1px solid #323537;border-radius:9px;padding:18px}
+aside{max-height:calc(100vh - 122px);overflow:auto}h3{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin:22px 0 12px}
+h3:first-child{margin-top:0}aside select{width:100%;margin-bottom:8px}
+label.control{display:grid;grid-template-columns:115px 1fr 42px;line-height:29px;font-size:13px}
+input{min-width:0;accent-color:var(--gold)}output{text-align:right;font:12px/29px Consolas;color:var(--gold)}
+#stage{position:relative;margin:18px auto;touch-action:none;cursor:ew-resize;overflow:hidden}
+#photo{display:block;width:100%;height:auto}#line{position:absolute;top:0;bottom:0;width:2px;background:#fff9e8;pointer-events:none}
+#line:after{content:'‹  ›';position:absolute;top:48%;left:-16px;background:#fff9e8;color:#141414;text-align:center;width:34px;line-height:34px;border-radius:50%;font-weight:bold}
+.tag{position:absolute;top:14px;background:#101010b8;letter-spacing:2px;font-size:10px;padding:7px 10px;pointer-events:none}
+article{display:grid;grid-template-columns:1fr 1fr;gap:20px}article canvas{width:100%;margin-top:8px}
+footer{justify-content:space-between;margin:10px 0 16px;font-size:12px}#message{color:var(--gold)}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none}}
+</style>
+<header><strong>◇ ARCANA</strong>Graphics Lab <small>SDR • ALPHA 0.1.0</small><span style="flex:1"></span>
+<label class="button">Görsel aç<input id="open" type="file" accept="image/png,image/jpeg"></label>
+<label class="button">Derinlik aç<input id="depth" type="file" accept="image/png"></label>
+<button id="save" class="primary">PNG kaydet ↓</button></header>
+<main><section>
+<nav><select id="size"><option value="1280">1280 px</option><option>1920</option><option>2560</option><option>3840</option><option value="0">Özgün boyut</option></select>
+<button id="reset">Test kartı</button><button id="clear">Derinliği kaldır</button><small id="message" role="status"></small></nav>
+<div id="stage"><canvas id="photo"></canvas><div class="tag" style="left:12px">KAYNAK</div><div class="tag" style="right:12px">ARCANA</div><div id="line"></div></div>
+<footer><span id="meta"></span><span id="probe"></span><span id="clip"></span></footer>
+<article><div><small>PARLAKLIK DAĞILIMI</small><canvas id="hist" width="384" height="94"></canvas></div>
+<div><small>RGB PARADE</small><canvas id="parade" width="384" height="94"></canvas></div></article>
+<p><small>Çizgiyi sürükleyin. PNG yalnızca işlenmiş görüntüyü kaydeder. Derinlik için eş boyutlu doğrusal gri PNG kullanın. Siyah yakın, beyaz 180 m. Sis önizlemesi bu haritayı kullanır. AO, SSR ve lens yalnızca ReShade içinde çalışır.</small></p>
+</section><aside><h3>Profil</h3><select id="preset"></select><div class="row"><label class="button">INI aç<input type="file" id="import" accept=".ini"></label><button id="export">INI kaydet</button><button id="undo">Sıfırla</button></div>
+<div id="knobs"></div><p><small>INI dışa aktarımı yalnızca ARCANA ayarlarını içerir. Derinlik kilidi her zaman kapalı başlar.</small></p></aside></main>
+<script>const config=/*CONFIG*/,atlasURL="data:image/png;base64,/*ATLAS*/";
+/*CODE*/</script></html>
